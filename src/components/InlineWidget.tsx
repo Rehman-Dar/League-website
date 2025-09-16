@@ -74,8 +74,8 @@ const InlineWidgetComponent: React.FC<InlineWidgetComponentProps> = ({
       
       // Clear stored data after successful booking
       formDataStorage.clearFormData();
-      
-      alert('Meeting scheduled successfully!');
+      // Meeting successfully scheduled
+      // alert('Meeting scheduled successfully!');
     },
     onPageHeightResize: (e) => console.log('Page height resized:', e.data.payload.height),
   });
