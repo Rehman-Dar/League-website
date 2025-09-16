@@ -1,0 +1,48 @@
+{
+  "name": "calendly-nextjs",
+  "version": "1.0.0",
+  "description": "Next.js application with Calendly integration and comprehensive form data capture",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build --port 3001",
+    "start": "next start --port 3001",
+    "lint": "next lint",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "joi": "^17.11.0",
+    "next": "14.0.4",
+    "react": "^18.2.0",
+    "react-calendly": "^4.4.0",
+    "react-dom": "^18.2.0",
+    "react-phone-input-2": "^2.15.1",
+    "recharts": "^3.2.0",
+    "sqlite3": "^5.1.6",
+    "sweetalert2": "^11.23.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@types/uuid": "^9.0.7",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^8.56.0",
+    "eslint-config-next": "14.0.4",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "nextjs",
+    "calendly",
+    "scheduling",
+    "form-data",
+    "analytics",
+    "typescript",
+    "sqlite"
+  ],
+  "author": "Muhammad Ahmed",
+  "license": "MIT"
+}

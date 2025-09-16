@@ -1,0 +1,939 @@
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: #080808;
+  color: #fff;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+}
+.form-container > div:not([class]):first-of-type {
+  max-width: 800px;
+  margin: 0 auto;
+  margin-top: 80px;
+}
+.form-wrapper .title-content {
+  margin-top: 80px;
+}
+
+
+
+.form-wrapper {
+  width: 100%;
+  text-align: center;
+  flex-direction: column;
+  gap: 60px;
+  padding: 60px 0;
+}
+
+.title-content {
+  width: 629px;
+  margin: auto;
+}
+
+.title-content .heading {
+  font-size: 36px;
+  margin: 0px;
+  line-height: 100%;
+  font-weight: 500;
+}
+
+.title-content .sub-heading {
+  font-size: 24px;
+  margin: 0px;
+  color: #b9b9b9;
+  font-weight: 500;
+}
+
+input,
+button {
+  width: 100%;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input {
+  margin-bottom: 20px;
+  padding: 8px 0 8px 21px;
+  height: 56px;
+  border: 1px solid #b9b9b9;
+  border-radius: 8px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #b9b9b9;
+}
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.next-btn {
+  background: #1ed8fb;
+  color: #080808;
+  font-weight: 500;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 18px;
+  padding: 16px 0;
+}
+
+.next-btn:hover {
+  background: #00aee0;
+}
+
+.back-btn {
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 25px;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+  padding: 10px 20px;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Question / options layout */
+.question-box {
+  background: #151515;
+  padding: 17px 0 16px 20px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.question-box p {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+.options-box {
+  background: #151515;
+  padding: 8px 40px 20px 60px;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.option {
+  padding: 7px 0;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  position: relative;
+  padding-left: 25px;
+}
+
+.option:before {
+  content: "•";
+  position: absolute;
+  left: 8px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.option:hover,
+.option:hover:before {
+  color: #1ed8fb;
+}
+
+.option.active,
+.option.active:before {
+  color: #1ed8fb;
+}
+
+.other-block {
+  display: none;
+  margin-top: 12px;
+}
+
+.other-block.show {
+  display: block !important;
+}
+
+.other-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b9b9b9;
+  border-radius: 8px;
+  padding: 0 10px;
+  height: 56px;
+}
+
+.other-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 0;
+  padding: 0;
+  height: auto;
+}
+
+.done-btn {
+  background: #444;
+  color: #999;
+  border: none;
+  border-radius: 25px;
+  padding: 8px 16px;
+  cursor: not-allowed;
+  margin-left: 10px;
+  width: auto;
+  height: auto;
+  font-size: 14px;
+}
+
+.done-btn.enabled {
+  background: #1ed8fb;
+  color: #000;
+  cursor: pointer;
+}
+
+/* Role-specific other input styling */
+.role-other-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid #b9b9b9;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 8px;
+  background: #1a1a1a;
+  position: relative;
+  z-index: 1;
+}
+
+/* Override other-block styles for role questions */
+.other-block.show .role-other-input-wrapper {
+  display: flex !important;
+}
+
+.role-other-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  font-family: "DM Sans", sans-serif;
+  resize: vertical;
+  min-height: 80px;
+  outline: none;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.2s ease;
+}
+
+.role-other-input:focus {
+  border-color: #1ED8F6;
+  box-shadow: 0 0 0 2px rgba(30, 216, 246, 0.1);
+}
+
+.role-other-input::placeholder {
+  color: #A9B0B7;
+}
+
+/* Ensure proper spacing for role question other blocks */
+.other-block.show {
+  margin-bottom: 20px;
+  clear: both;
+}
+
+/* Role question specific spacing */
+.role-other-input-wrapper .done-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+/* Prevent overlapping in options box */
+.options-box {
+  overflow: visible;
+  position: relative;
+}
+
+/* Ensure role other input doesn't overlap */
+.other-block.show .role-other-input-wrapper {
+  position: relative;
+  z-index: 10;
+  background: #1a1a1a;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Form container */
+.form-container {
+  width: 100%;
+}
+
+/* Calendly step styling */
+.calendly-step {
+  margin-top: 20px;
+}
+
+.calendly-step .full-calendar-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Logo styling */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Custom Phone Input - Sleek Mobile Style */
+.phone-input-container {
+  position: relative;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.phone-input-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid #b9b9b9;
+  border-radius: 12px;
+  height: 56px;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+
+
+.country-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 100%;
+  min-width: 80px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.country-selector:hover {
+  background: black;
+}
+
+.country-flag {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.country-dial-code {
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.dropdown-arrow {
+  color: #A9B0B7;
+  transition: transform 0.2s ease;
+  margin-left: 4px;
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+.phone-number-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-size: 18px;
+  padding: 0 16px;
+  outline: none;
+  font-family: "DM Sans", sans-serif;
+}
+
+.phone-number-input::placeholder {
+  color: #A9B0B7;
+  opacity: 0.7;
+}
+
+/* Dropdown styling */
+.country-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #121212;
+  border: 1px solid #1ED8F6;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(20px);
+  z-index: 1000;
+  margin-top: 4px;
+  max-height: 300px;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+.search-container {
+  padding: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: #1ED8F6;
+  box-shadow: 0 0 0 2px rgba(30, 216, 246, 0.1);
+}
+
+.search-input::placeholder {
+  color: #A9B0B7;
+  opacity: 0.7;
+}
+
+.country-list {
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.country-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+
+.country-option:hover {
+  background: #1ED8F6;
+  color: #080808;
+}
+
+.country-option.selected {
+  background: rgba(30, 216, 246, 0.2);
+  color: #ffffff;
+}
+
+.country-option .country-flag {
+  font-size: 16px;
+  line-height: 1;
+  min-width: 20px;
+}
+
+.country-option .country-name {
+  flex: 1;
+  font-weight: 400;
+}
+
+.country-option .country-dial-code {
+  font-weight: 500;
+  color: #A9B0B7;
+  font-size: 13px;
+}
+
+.country-option:hover .country-dial-code,
+.country-option.selected .country-dial-code {
+  color: #080808;
+}
+
+.country-option.selected .country-dial-code {
+  color: #ffffff;
+}
+
+/* Scrollbar styling for country list */
+.country-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.country-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+.country-list::-webkit-scrollbar-thumb {
+  background: #1ED8F6;
+  border-radius: 2px;
+}
+
+.country-list::-webkit-scrollbar-thumb:hover {
+  background: #2AF0FF;
+}
+
+/* Legacy Phone Input Styling - No longer used (replaced with custom PhoneInput component) */
+.phone-input-wrapper {
+  margin-bottom: 20px;
+}
+
+.phone-input-container {
+  position: relative !important;
+  width: 100% !important;
+}
+
+/* Main input field */
+.phone-input-field {
+  width: 100% !important;
+  height: 56px !important;
+  border: 1px solid #b9b9b9 !important;
+  border-radius: 12px !important;
+  background: #121212 !important;
+  color: #FFFFFF !important;
+  font-size: 18px !important;
+  padding: 16px 21px 16px 80px !important;
+  outline: none !important;
+  font-family: "DM Sans", sans-serif !important;
+  box-sizing: border-box !important;
+  transition: all 0.3s ease !important;
+}
+
+.phone-input-field:focus {
+  border-color: #1ED8F6 !important;
+  box-shadow: 0 0 0 3px rgba(30, 216, 246, 0.1) !important;
+}
+
+.phone-input-field::placeholder {
+  color: #A9B0B7 !important;
+  opacity: 0.7 !important;
+}
+
+/* Country button */
+.phone-country-button {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  height: 56px !important;
+  width: 70px !important;
+  background: #121212 !important;
+  border: 1px solid #b9b9b9 !important;
+  border-radius: 12px 0 0 12px !important;
+  color: #FFFFFF !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  z-index: 2 !important;
+}
+
+.phone-country-button:hover {
+  background: rgba(30, 216, 246, 0.1) !important;
+  border-color: #1ED8F6 !important;
+}
+
+.phone-country-button:focus {
+  border-color: #1ED8F6 !important;
+  box-shadow: 0 0 0 3px rgba(30, 216, 246, 0.1) !important;
+}
+
+/* Dropdown menu container */
+.phone-dropdown-menu {
+  background: #121212 !important;
+  border: 1px solid #1ED8F6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(20px) !important;
+  max-height: 300px !important;
+  overflow-y: auto !important;
+  z-index: 1000 !important;
+}
+
+/* Country list container */
+.phone-dropdown-menu .country-list {
+  background: #121212 !important;
+  border-radius: 12px !important;
+  padding: 8px 0 !important;
+}
+
+/* Individual country items */
+.phone-dropdown-menu .country-list .country {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-family: "DM Sans", sans-serif !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.phone-dropdown-menu .country-list .country:hover {
+  background: #1ED8F6 !important;
+  color: #080808 !important;
+}
+
+.phone-dropdown-menu .country-list .country.highlight {
+  background: #1ED8F6 !important;
+  color: #080808 !important;
+}
+
+.phone-dropdown-menu .country-list .country:last-child {
+  border-bottom: none !important;
+}
+
+/* Country flag styling */
+.phone-dropdown-menu .country-list .country .flag {
+  margin-right: 8px !important;
+  width: 20px !important;
+  height: 15px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+/* Country name styling */
+.phone-dropdown-menu .country-list .country .country-name {
+  margin-right: 8px !important;
+  color: inherit !important;
+}
+
+/* Dial code styling */
+.phone-dropdown-menu .country-list .country .dial-code {
+  color: #A9B0B7 !important;
+  font-weight: 500 !important;
+  float: right !important;
+}
+
+.phone-dropdown-menu .country-list .country:hover .dial-code,
+.phone-dropdown-menu .country-list .country.highlight .dial-code {
+  color: #080808 !important;
+}
+
+/* Search box in dropdown */
+.phone-dropdown-menu .search-box {
+  background: #121212 !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 8px !important;
+  color: #FFFFFF !important;
+  padding: 8px 12px !important;
+  margin: 8px 12px !important;
+  font-size: 14px !important;
+  font-family: "DM Sans", sans-serif !important;
+  width: calc(100% - 24px) !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  transition: all 0.3s ease !important;
+}
+
+.phone-dropdown-menu .search-box:focus {
+  border-color: #1ED8F6 !important;
+  box-shadow: 0 0 0 2px rgba(30, 216, 246, 0.1) !important;
+}
+
+.phone-dropdown-menu .search-box::placeholder {
+  color: #A9B0B7 !important;
+  opacity: 0.7 !important;
+}
+
+/* Override react-phone-input-2 default styles */
+.react-tel-input {
+  font-family: "DM Sans", sans-serif !important;
+  width: 100% !important;
+}
+
+.react-tel-input .form-control {
+  background: #121212 !important;
+  border: 1px solid #b9b9b9 !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+  font-size: 18px !important;
+  font-family: "DM Sans", sans-serif !important;
+  height: 56px !important;
+  padding: 16px 21px 16px 80px !important;
+  transition: all 0.3s ease !important;
+}
+
+.react-tel-input .form-control:focus {
+  border-color: #1ED8F6 !important;
+  box-shadow: 0 0 0 3px rgba(30, 216, 246, 0.1) !important;
+  outline: none !important;
+}
+
+.react-tel-input .form-control::placeholder {
+  color: #A9B0B7 !important;
+  opacity: 0.7 !important;
+}
+
+.react-tel-input .flag-dropdown {
+  background: #121212 !important;
+  border: 1px solid #b9b9b9 !important;
+  border-radius: 12px 0 0 12px !important;
+}
+
+.react-tel-input .flag-dropdown.open {
+  background: #121212 !important;
+  border-color: #1ED8F6 !important;
+}
+
+.react-tel-input .flag-dropdown.open .selected-flag {
+  background: rgba(30, 216, 246, 0.1) !important;
+}
+
+.react-tel-input .selected-flag {
+  background: #121212 !important;
+  border-radius: 12px 0 0 12px !important;
+}
+
+.react-tel-input .selected-flag:hover {
+  background: rgba(30, 216, 246, 0.1) !important;
+}
+
+.react-tel-input .selected-flag .flag {
+  background-image: url('https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/3.5.0/flags/4x3/.svg') !important;
+}
+
+.react-tel-input .country-list {
+  background: #121212 !important;
+  border: 1px solid #1ED8F6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+.react-tel-input .country-list .country {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.react-tel-input .country-list .country:hover {
+  background: #1ED8F6 !important;
+  color: #080808 !important;
+}
+
+.react-tel-input .country-list .country.highlight {
+  background: #1ED8F6 !important;
+  color: #080808 !important;
+}
+
+.react-tel-input .country-list .country .dial-code {
+  color: #A9B0B7 !important;
+}
+
+.react-tel-input .country-list .country:hover .dial-code,
+.react-tel-input .country-list .country.highlight .dial-code {
+  color: #080808 !important;
+}
+
+/* Additional styling for better integration */
+.react-tel-input .country-list .country .country-name {
+  color: inherit !important;
+}
+
+.react-tel-input .country-list .country .flag {
+  margin-right: 8px !important;
+  width: 20px !important;
+  height: 15px !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+}
+
+/* Ensure proper spacing and alignment */
+.react-tel-input .country-list .country {
+  padding: 12px 16px !important;
+  font-size: 14px !important;
+  font-family: "DM Sans", sans-serif !important;
+  transition: all 0.2s ease !important;
+  cursor: pointer !important;
+}
+
+.react-tel-input .country-list .country:last-child {
+  border-bottom: none !important;
+}
+
+/* SweetAlert2 Compact Toast Design */
+.swal2-toast-minimal {
+  background: #121212 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  padding: 8px 12px !important;
+  max-width: 320px !important;
+  font-family: "DM Sans", sans-serif !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.swal2-title-minimal {
+  color: #FFFFFF !important;
+  font-family: "DM Sans", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.swal2-icon-error {
+  color: #FF4D4F !important;
+  font-size: 16px !important;
+  margin-right: 6px !important;
+  transform: scale(0.75) !important;
+}
+
+.swal2-icon-success {
+  color: #1ED8F6 !important;
+  font-size: 16px !important;
+  margin-right: 6px !important;
+  transform: scale(0.75) !important;
+}
+
+.swal2-timer-progress-minimal {
+  background: #FF4D4F !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+}
+
+/* Success variant styling */
+.swal2-timer-progress-success {
+  background: #1ED8F6 !important;
+  height: 2px !important;
+  border-radius: 1px !important;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .form-wrapper {
+    padding: 30px 20px;
+    gap: 40px;
+  }
+  
+  .title-content {
+    width: 100%;
+  }
+  
+  .title-content .heading {
+    font-size: 28px;
+  }
+  
+  .title-content .sub-heading {
+    font-size: 20px;
+  }
+  
+  .options-box {
+    padding: 8px 20px 20px 30px;
+  }
+  
+  .question-box {
+    padding: 17px 0 16px 15px;
+  }
+  
+  /* Mobile toast adjustments */
+  .swal2-toast-minimal {
+    max-width: 280px !important;
+    padding: 6px 10px !important;
+    margin: 0 12px !important;
+  }
+  
+  .swal2-title-minimal {
+    font-size: 11px !important;
+  }
+  
+  .swal2-icon-error,
+  .swal2-icon-success {
+    font-size: 14px !important;
+    margin-right: 4px !important;
+    transform: scale(0.7) !important;
+  }
+  
+  /* Mobile custom phone input adjustments */
+  .phone-input-wrapper {
+    height: 52px !important;
+  }
+  
+  .country-selector {
+    min-width: 70px !important;
+    padding: 0 10px !important;
+  }
+  
+  .country-flag {
+    font-size: 16px !important;
+  }
+  
+  .country-dial-code {
+    font-size: 13px !important;
+  }
+  
+  .phone-number-input {
+    font-size: 16px !important;
+    padding: 0 12px !important;
+  }
+  
+  .country-dropdown {
+    max-height: 250px !important;
+  }
+  
+  .country-option {
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+  }
+  
+  .country-option .country-flag {
+    font-size: 14px !important;
+  }
+  
+  .country-option .country-dial-code {
+    font-size: 12px !important;
+  }
+  
+  .search-input {
+    padding: 6px 10px !important;
+    font-size: 13px !important;
+  }
+}
+
+button.country-selector {
+  border-right: 0;
+  width: 80px;
+}
+.phone-number-input{
+  margin: 0;
+}
+
+.country-dropdown .search-container {
+  display: none !important;
+}.form-wrapper .title-content .sub-heading {
+  padding-top: 8px;
+}.role-other-input {
+  margin-bottom: 10px;
+}
